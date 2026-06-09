@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especialista em Hardware</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="form-flow">
+            <form id="recommendation-form" class="recommendation-form">
+                <div class="form-section form-section--hero">
+                    <p class="eyebrow">Sistema Especialista</p>
+                    <h1>Defina a maquina pelo seu contexto real de uso.</h1>
+                    <p class="hero-copy">
+                        Em vez de uma recomendacao superficial, descreva como voce trabalha, o que executa, quanto quer durar sem upgrade e onde aceita concessoes.
+                    </p>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">
+                        <span>Perfil principal</span>
+                        <p>Identifique o tipo de rotina que mais pesa na sua compra.</p>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="usage">Uso principal</label>
+                        <select id="usage" name="usage" required>
+                            <option value="basic">Estudos e tarefas basicas</option>
+                            <option value="work">Programacao e trabalho de escritorio</option>
+                            <option value="gaming">Jogos</option>
+                            <option value="creative">Edicao de video, 3D e projetos pesados</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="field-group">
+                        <label for="budget">Orcamento (R$)</label>
+                        <input id="budget" name="budget" type="number" min="1000" max="50000" step="100" value="5500" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="workload">Intensidade do uso</label>
+                        <select id="workload" name="workload" required>
+                            <option value="light">Leve</option>
+                            <option value="moderate" selected>Moderada</option>
+                            <option value="intense">Intensa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="field-group">
+                        <label for="performance_focus">Prioridade da compra</label>
+                        <select id="performance_focus" name="performance_focus" required>
+                            <option value="balanced" selected>Equilibrio geral</option>
+                            <option value="performance">Desempenho maximo</option>
+                            <option value="mobility">Mobilidade</option>
+                            <option value="quiet">Silencio e eficiencia</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="upgrade_horizon">Quando espera sentir necessidade de upgrade</label>
+                        <select id="upgrade_horizon" name="upgrade_horizon" required>
+                            <option value="short">Em ate 2 anos</option>
+                            <option value="medium" selected>Entre 3 e 4 anos</option>
+                            <option value="long">Mais de 4 anos</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="game_focus">Perfil de jogos</label>
+                        <select id="game_focus" name="game_focus" required>
+                            <option value="none" selected>Nao se aplica</option>
+                            <option value="esports">Competitivos e esports</option>
+                            <option value="aaa">AAA modernos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="field-group">
+                        <label for="software_stack">Quais softwares, jogos ou ferramentas sao realmente importantes?</label>
+                        <textarea id="software_stack" name="software_stack" rows="3" required placeholder="Ex.: VS Code, Docker, Figma, Premiere, Blender, Valorant, AutoCAD..."></textarea>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="file_profile">Como sao seus arquivos e projetos?</label>
+                        <textarea id="file_profile" name="file_profile" rows="3" required placeholder="Ex.: muitos videos 4K, projetos medios, arquivos leves, biblioteca grande de jogos..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">
+                        <span>Restricoes e preferencias</span>
+                        <p>Esses pontos mudam bastante a melhor configuracao, principalmente entre notebook e desktop.</p>
+                    </div>
+
+                    <div class="switch-grid">
+                        <label class="toggle-card" for="mobility">
+                            <span>Precisa transportar a maquina com frequencia</span>
+                            <input id="mobility" name="mobility" type="checkbox">
+                        </label>
+
+                        <label class="toggle-card" for="multitasking">
+                            <span>Abre muitos programas ou abas ao mesmo tempo</span>
+                            <input id="multitasking" name="multitasking" type="checkbox" checked>
+                        </label>
+
+                        <label class="toggle-card" for="battery_priority">
+                            <span>Autonomia de bateria e importante</span>
+                            <input id="battery_priority" name="battery_priority" type="checkbox">
+                        </label>
+
+                        <label class="toggle-card" for="upgrade_interest">
+                            <span>Quer margem clara para upgrades futuros</span>
+                            <input id="upgrade_interest" name="upgrade_interest" type="checkbox" checked>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-button">Analisar meu perfil</button>
+            </form>
+
+            <article id="result-card" class="result-card result-card--empty" aria-live="polite">
+                <p class="result-placeholder">A analise vai cruzar uso, carga, software, volume de arquivos, horizonte de upgrade e prioridades de compra.</p>
+            </article>
+        </section>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
